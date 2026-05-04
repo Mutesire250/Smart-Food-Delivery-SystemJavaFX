@@ -22,30 +22,24 @@ public class Main {
         // Save menu to file
         DataPersistence.saveMenu(myRestaurant);
 
-        System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║   🚀 SMART FOOD DELIVERY SYSTEM 🚀     ║");
-        System.out.println("║                                        ║");
-        System.out.println("║   Welcome to " + myRestaurant.getRestaurantName() + "!           ║");
-        System.out.println("╚════════════════════════════════════════╝");
+        System.out.println("\n--- Welcome to " + myRestaurant.getRestaurantName() + " ---");
         System.out.println();
 
         // Display user options
         boolean running = true;
         while (running) {
-            System.out.println("\n╔════════════════════════════════════════╗");
-            System.out.println("║   🚀 SMART FOOD DELIVERY SYSTEM 🚀     ║");
-            System.out.println("╚════════════════════════════════════════╝");
-            System.out.println("1️⃣  Register/Login as Customer");
-            System.out.println("2️⃣  Place Orders");
-            System.out.println("3️⃣  View Order History");
-            System.out.println("4️⃣  Create Delivery");
-            System.out.println("5️⃣  View All Saved Data");
-            System.out.println("6️⃣  Load Customers from File");
-            System.out.println("7️⃣  Load Orders from File");
-            System.out.println("8️⃣  Load Deliveries from File");
-            System.out.println("9️⃣  Clear All Data Files");
-            System.out.println("0️⃣  Exit");
-            System.out.print("\n👉 Choose an option (0-9): ");
+            System.out.println("\n--- Main Menu ---");
+            System.out.println("1. Register/Login as Customer");
+            System.out.println("2. Place Orders");
+            System.out.println("3. View Order History");
+            System.out.println("4. Create Delivery");
+            System.out.println("5. View All Saved Data");
+            System.out.println("6. Load Customers from File");
+            System.out.println("7. Load Orders from File");
+            System.out.println("8. Load Deliveries from File");
+            System.out.println("9. Clear All Data Files");
+            System.out.println("0. Exit");
+            System.out.print("\nChoose an option (0-9): ");
             
             String choice = scanner.nextLine().trim();
             
@@ -58,21 +52,21 @@ public class Main {
                     if (myCustomer != null) {
                         placeOrders(scanner, myCustomer, myRestaurant);
                     } else {
-                        System.out.println("\n❌ Please register first (Option 1).");
+                        System.out.println("\nPlease register first (Option 1).");
                     }
                     break;
                 case "3":
                     if (myCustomer != null) {
                         viewOrderHistory(myCustomer);
                     } else {
-                        System.out.println("\n❌ Please register first (Option 1).");
+                        System.out.println("\nPlease register first (Option 1).");
                     }
                     break;
                 case "4":
                     if (myCustomer != null) {
                         createDelivery(scanner, myCustomer);
                     } else {
-                        System.out.println("\n❌ Please register first (Option 1).");
+                        System.out.println("\nPlease register first (Option 1).");
                     }
                     break;
                 case "5":
@@ -80,38 +74,38 @@ public class Main {
                     break;
                 case "6":
                     List<Customer> customers = DataPersistence.loadCustomers();
-                    System.out.println("\n📋 Loaded customers:");
+                    System.out.println("\nLoaded customers:");
                     for (Customer c : customers) {
-                        System.out.println("  👤 " + c.getName() + " (" + c.getEmail() + ")");
+                        System.out.println("  " + c.getName() + " (" + c.getEmail() + ")");
                     }
                     break;
                 case "7":
                     List<Order> orders = DataPersistence.loadOrders();
-                    System.out.println("\n📋 Loaded orders:");
+                    System.out.println("\nLoaded orders:");
                     for (Order o : orders) {
-                        System.out.println("  🛒 " + o);
+                        System.out.println("  " + o);
                     }
                     break;
                 case "8":
                     List<Map<String, String>> deliveries = DataPersistence.loadDeliveries();
-                    System.out.println("\n📋 Loaded deliveries:");
+                    System.out.println("\nLoaded deliveries:");
                     for (Map<String, String> d : deliveries) {
-                        System.out.println("  🚗 Location: " + d.get("location") + 
+                        System.out.println("  Location: " + d.get("location") + 
                                          ", Status: " + d.get("status"));
                     }
                     break;
                 case "9":
-                    System.out.print("\n⚠️  Are you sure? This will delete all data (yes/no): ");
+                    System.out.print("\nAre you sure? This will delete all data (yes/no): ");
                     if (scanner.nextLine().trim().toLowerCase().equals("yes")) {
                         DataPersistence.clearAllData();
                     }
                     break;
                 case "0":
                     running = false;
-                    System.out.println("\n👋 Thank you for using Smart Food Delivery System!");
+                    System.out.println("\nThank you for using Smart Food Delivery System!");
                     break;
                 default:
-                    System.out.println("\n❌ Invalid option. Please try again (0-9).");
+                    System.out.println("\nInvalid option. Please try again.");
             }
         }
         
@@ -123,24 +117,22 @@ public class Main {
      */
     private static void registerCustomer(Scanner scanner, Restaurant restaurant) {
         try {
-            System.out.println("\n╔══════════════════════════════════╗");
-            System.out.println("║   📝 CUSTOMER REGISTRATION        ║");
-            System.out.println("╚══════════════════════════════════╝");
+            System.out.println("\n--- Customer Registration ---");
             
-            System.out.print("👤 Enter your full name: ");
+            System.out.print("Enter your full name: ");
             String name = scanner.nextLine().trim();
-            System.out.print("📧 Enter your email address: ");
+            System.out.print("Enter your email address: ");
             String email = scanner.nextLine().trim();
 
             Customer customer = new Customer(name, email);
-            System.out.println("\n✅ Customer Profile Created Successfully!");
-            System.out.println("   Welcome, " + name + "!");
+            System.out.println("\nCustomer Profile Created Successfully!");
+            System.out.println("Welcome, " + name + "!");
             
             // Save customer to file
             DataPersistence.saveCustomer(customer);
             
         } catch (InvalidUserException e) {
-            System.out.println("\n❌ Registration Error: " + e.getMessage());
+            System.out.println("\nRegistration Error: " + e.getMessage());
         }
     }
 
@@ -164,9 +156,7 @@ public class Main {
         
         while (continueShopping) {
             // Display menu with numbers
-            System.out.println("\n╔══════════════════════════════════╗");
-            System.out.println("║      🍽️  MENU - SELECT BY NUMBER    ║");
-            System.out.println("╚══════════════════════════════════╝");
+            System.out.println("\n--- Menu - Select by Number ---");
             
             Map<Integer, String> menuMap = new HashMap<>();
             Map<Integer, Double> priceMap = new HashMap<>();
@@ -181,7 +171,7 @@ public class Main {
             }
             
             System.out.println("0. Done Ordering");
-            System.out.print("\n👉 Select item number (0 to finish): ");
+            System.out.print("\nSelect item number (0 to finish): ");
             
             String choice = scanner.nextLine().trim();
             
@@ -190,7 +180,7 @@ public class Main {
                 
                 if (selectedNumber == 0) {
                     continueShopping = false;
-                    System.out.println("\n✓ Thank you for your order!");
+                    System.out.println("\nThank you for your order!");
                     break;
                 }
                 
@@ -203,11 +193,11 @@ public class Main {
                     try {
                         quantity = Integer.parseInt(scanner.nextLine().trim());
                         if (quantity <= 0) {
-                            System.out.println("❌ Quantity must be greater than 0");
+                            System.out.println("Quantity must be greater than 0");
                             continue;
                         }
                     } catch (NumberFormatException e) {
-                        System.out.println("⚠️  Invalid quantity. Ordering 1 item.");
+                        System.out.println("Invalid quantity. Ordering 1 item.");
                         quantity = 1;
                     }
                     
@@ -220,14 +210,14 @@ public class Main {
                             orderCounter++;
                             
                             if (quantity == 1) {
-                                System.out.println("\n✅ Order placed: " + itemName + " - $" + 
+                                System.out.println("\nOrder placed: " + itemName + " - $" + 
                                                  String.format("%.2f", price));
                             } else if (q == quantity - 1) {
-                                System.out.println("\n✅ Order placed: " + quantity + "x " + itemName + 
+                                System.out.println("\nOrder placed: " + quantity + "x " + itemName + 
                                                  " - $" + String.format("%.2f", price * quantity));
                             }
                         } catch (Exception e) {
-                            System.out.println("❌ Error placing order: " + e.getMessage());
+                            System.out.println("Error placing order: " + e.getMessage());
                         }
                     }
                     
@@ -235,13 +225,13 @@ public class Main {
                     String response = scanner.nextLine().trim().toLowerCase();
                     if (!response.equals("yes") && !response.equals("y")) {
                         continueShopping = false;
-                        System.out.println("\n✓ Order completed! Thank you!");
+                        System.out.println("\nOrder completed! Thank you!");
                     }
                 } else {
-                    System.out.println("❌ Invalid selection. Please choose a valid item number.");
+                    System.out.println("Invalid selection. Please choose a valid item number.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("❌ Please enter a valid number.");
+                System.out.println("Please enter a valid number.");
             }
         }
     }
@@ -250,22 +240,20 @@ public class Main {
      * View order history and optionally save to file
      */
     private static void viewOrderHistory(Customer customer) {
-        System.out.println("\n╔══════════════════════════════════╗");
-        System.out.println("║   📋 ORDER HISTORY                 ║");
-        System.out.println("╚══════════════════════════════════╝");
+        System.out.println("\n--- Order History ---");
         System.out.println("Customer: " + customer.getName());
         
         List<Order> history = customer.getOrderHistory();
         if (history.isEmpty()) {
-            System.out.println("\n❌ No orders found. Place an order to get started!");
+            System.out.println("\nNo orders found. Place an order to get started!");
         } else {
             System.out.println("\nTotal Orders: " + history.size());
             double totalPrice = 0;
             for (Order o : history) {
-                System.out.println("  🛒 " + o);
+                System.out.println("  " + o);
                 totalPrice += o.getPrice();
             }
-            System.out.println("\n💰 Total Amount: $" + String.format("%.2f", totalPrice));
+            System.out.println("\nTotal Amount: $" + String.format("%.2f", totalPrice));
         }
     }
 
@@ -273,13 +261,11 @@ public class Main {
      * Create and process a delivery
      */
     private static void createDelivery(Scanner scanner, Customer customer) {
-        System.out.println("\n╔══════════════════════════════════╗");
-        System.out.println("║   🚗 CREATE DELIVERY              ║");
-        System.out.println("╚══════════════════════════════════╝");
+        System.out.println("\n--- Create Delivery ---");
         
         List<Order> orders = customer.getOrderHistory();
         if (orders.isEmpty()) {
-            System.out.println("\n❌ No orders to deliver. Place an order first!");
+            System.out.println("\nNo orders to deliver. Place an order first!");
             return;
         }
         
@@ -293,19 +279,19 @@ public class Main {
         try {
             orderChoice = Integer.parseInt(scanner.nextLine().trim()) - 1;
             if (orderChoice < 0 || orderChoice >= orders.size()) {
-                System.out.println("❌ Invalid selection.");
+                System.out.println("Invalid selection.");
                 return;
             }
         } catch (NumberFormatException e) {
-            System.out.println("❌ Please enter a valid number.");
+            System.out.println("Please enter a valid number.");
             return;
         }
         
-        System.out.print("📍 Enter delivery location (address): ");
+        System.out.print("\nEnter delivery location (address): ");
         String location = scanner.nextLine().trim();
         
         if (location.isEmpty()) {
-            System.out.println("❌ Location cannot be empty.");
+            System.out.println("Location cannot be empty.");
             return;
         }
         
@@ -316,10 +302,10 @@ public class Main {
             
             // Save delivery to file
             DataPersistence.saveDelivery(delivery, customer.getName());
-            System.out.println("\n✅ Delivery saved successfully!");
+            System.out.println("\nDelivery saved successfully!");
             
         } catch (InvalidDeliveryException e) {
-            System.out.println("\n❌ Delivery Error: " + e.getMessage());
+            System.out.println("\nDelivery Error: " + e.getMessage());
         }
     }
 }

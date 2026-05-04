@@ -1,0 +1,4 @@
+Pizza,12.99
+Burger,8.50
+Pasta,10.00
+Salad,7.25
